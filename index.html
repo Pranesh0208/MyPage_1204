@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Be_Mine_4ever 💘</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            max-width: 90%;
+        }
+
+        h1 {
+            color: #ff3366;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .hearts {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .buttons {
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 14px 26px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff4d6d, #ff85a1);
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #999;
+            color: white;
+            position: absolute;
+        }
+
+        /* Mobile tweaks */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            button {
+                width: 80%;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating hearts -->
+    <script>
+        const heartEmojis = ["💖","💘","💞","💗","💓","❤️"];
+        for (let i = 0; i < 25; i++) {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+            heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+            document.body.appendChild(heart);
+        }
+    </script>
+
+    <div class="container">
+        <div class="hearts">💖💘💞💓💗</div>
+        <h1>Will_you_Be_Mine_4ever 💌</h1>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="yesClicked()">💙💞😌 Yeshh 😌💞💙</button>
+            <button id="noBtn">😭😭 Mudiyaathu 😭😭</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+
+        noBtn.addEventListener("mouseover", () => {
+            const x = Math.random() * (window.innerWidth - 120);
+            const y = Math.random() * (window.innerHeight - 60);
+
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        });
+
+        function yesClicked() {
+            document.body.innerHTML = `
+                <div style="
+                    height:100vh;
+                    display:flex;
+                    flex-direction:column;
+                    justify-content:center;
+                    align-items:center;
+                    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+                    font-family:'Comic Sans MS', cursive;
+                    color:white;
+                    text-align:center;
+                    padding:20px;
+                ">
+                    <h1 style="font-size:2.5rem;">
+                        🙈💖💕😍💙👀<br>
+                        Awwwwwwe 😍🥰🤗<br><br>
+                        💞💙😍💕 Thank Youuuuhhh Manjuuuh🤗🌹💘
+                    </h1>
+                    <p style="font-size:1.3rem;margin-top:20px;">
+                        From now till forever ♾️💍💖
+                    </p>
+                </div>
+            `;
+        }
+    </script>
+
+</body>
+</html>
